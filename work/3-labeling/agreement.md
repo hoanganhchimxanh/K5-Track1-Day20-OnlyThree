@@ -2,7 +2,7 @@
 
 | So sánh | Khớp / 30 | % |
 |---|---|---|
-| Người 1 với người 2 (trước khi chốt) | | |
+| Người 1 với người 2 (trước khi chốt) | 20 / 30 | 66,7% |
 | Model (prompt v1) với nhãn chốt | | |
 | Model (prompt v2) với nhãn chốt | | |
 
@@ -24,3 +24,7 @@
 | | | | |
 
 ## Phân bố nhãn trên toàn bộ (hoặc mẫu)
+
+## Các tin đã phân xử
+
+T00106, T00288, T00186, T00911, T00863, T01301, T01075, T01080, T00421, T02188. Hai người gắn khác nhau ở 10/30 tin.

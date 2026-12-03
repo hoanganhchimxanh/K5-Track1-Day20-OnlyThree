@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preclass · Dashboard nhóm OnlyThree</title>
+<!-- File nguồn chỉ chứa số đã tổng hợp. Không có data gốc, không có chữ người học. -->
+<style>
+  :root {
+    --surface-0: #f6f6f4;
+    --surface-1: #ffffff;
+    --border: #e2e2de;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --good-text: #006c10;
+    --bad-text: #b3261e;
+    --pending-bg: #fff6dc;
+    --pending-text: #6b4e00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-0: #111111;
+      --surface-1: #191919;
+      --border: #333333;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --good-text: #53c556;
+      --bad-text: #ff8a80;
+      --pending-bg: #3a3000;
+      --pending-text: #ffd866;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px;
+    background: var(--surface-0); color: var(--text-primary);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header { max-width: 1200px; margin: 0 auto 24px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0; }
+  section { max-width: 1200px; margin: 0 auto 32px; }
+  .section-head { margin-bottom: 16px; }
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .label { font-weight: 600; font-size: 15px; }
+  .tag {
+    font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    border: 1px solid var(--border); color: var(--text-secondary);
+  }
+  .tag.outcome { font-weight: 600; color: var(--text-primary); border-color: var(--text-primary); }
+  .value { font-size: 36px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .frac { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .def { font-size: 13px; color: var(--text-secondary); }
+  .compare { font-size: 14px; border-top: 1px solid var(--border); padding-top: 8px; font-variant-numeric: tabular-nums; }
+  .down { color: var(--bad-text); font-weight: 600; }
+  .up { color: var(--good-text); font-weight: 600; }
+  .pending {
+    display: inline-block; background: var(--pending-bg); color: var(--pending-text);
+    font-size: 13px; padding: 2px 8px; border-radius: 6px;
+  }
+  .guard {
+    margin-top: 16px; font-size: 14px; color: var(--text-secondary);
+    background: var(--surface-1); border: 1px dashed var(--border); border-radius: 10px; padding: 10px 14px;
+  }
+  .guard b { color: var(--text-primary); }
+  .foot { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+
+  /* Phần B · biểu đồ */
+  :root { --series-1: #257de0; --grid: #e7e7e7; --axis: #c2c2c2; }
+  @media (prefers-color-scheme: dark) { :root { --series-1: #338ced; --grid: #303030; --axis: #474747; } }
+  .chart-card {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; position: relative;
+  }
+  .chart-title { font-weight: 600; font-size: 16px; margin: 0; }
+  .chart-q { color: var(--text-secondary); font-size: 13px; margin: 2px 0 12px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart text { fill: var(--text-secondary); font-size: 12px; }
+  .chart .note { fill: var(--text-primary); font-size: 12px; }
+  .tip {
+    position: absolute; pointer-events: none; display: none;
+    background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
+    font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,.15); white-space: nowrap;
+  }
+  details.table-view { margin-top: 8px; font-size: 13px; }
+  details.table-view summary { cursor: pointer; color: var(--text-secondary); }
+  details.table-view table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  details.table-view td, details.table-view th { padding: 2px 12px 2px 0; text-align: right; }
+  .read { font-size: 14px; margin: 8px 0 0; }
+  :root { --series-2: #f47230; --series-3: #00b894; }
+  @media (prefers-color-scheme: dark) { :root { --series-2: #e76624; --series-3: #00a888; } }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Preclass · Người học có hiểu bài không?</h1>
+  <p class="sub">Dữ liệu 06/10–30/11/2026 · 589 người học hoạt động (đã bỏ tài khoản dev, labcoach-k3, không ghi lớp) · Nhóm OnlyThree</p>
+</header>
+
+<section id="phan-a">
+  <div class="section-head">
+    <h2>A. Tổng quan</h2>
+    <p class="sub">6 thẻ, đọc trong 30 giây. Thẻ có viền đậm "Outcome" đo người học được lợi, không chỉ đo app bận.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- Thẻ 1 · North Star -->
+    <article class="card">
+      <div class="card-top">
+        <span class="label">Người học hiểu bài mỗi tuần</span>
+        <span class="tag outcome">Outcome · North Star</span>
+      </div>
+      <div class="value">26 người</div>
+      <div class="frac">tuần 23–29/11</div>
+      <div class="def">Trong tuần, xem hết ≥ 1 video (phát ≥ 90%) <b>và</b> có ≥ 1 ý tự tạo: tin tự gõ cho AI hoặc 1 ý trong Sổ hiểu bài.</div>
+      <div class="compare">3 tuần gần nhất: 55 → 45 → 26 · <span class="down">▼ 29 người (−53%) so với tuần 09–15/11</span></div>
+    </article>
+
+    <!-- Thẻ 2 · Activation -->
+    <article class="card">
+      <div class="card-top">
+        <span class="label">Kích hoạt trong 7 ngày</span>
+        <span class="tag outcome">Outcome</span>
+      </div>
+      <div class="value">28,8%</div>
+      <div class="frac">154 / 534 người</div>
+      <div class="def">Xem hết video đầu tiên trong 7 ngày kể từ dấu vết đầu tiên. Mẫu số: người bắt đầu ≤ 23/11 (đủ 7 ngày quan sát).</div>
+      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span></div>
+    </article>
+
+    <!-- Thẻ 3 · Retention -->
+    <article class="card">
+      <div class="card-top">
+        <span class="label">Quay lại tuần sau</span>
+        <span class="tag outcome">Outcome</span>
+      </div>
+      <div class="value">41,3%</div>
+      <div class="frac">217 / 525 người</div>
+      <div class="def">Có core action (mở video, tin tự gõ, thao tác Sổ) ở tuần ngay sau tuần bắt đầu. Không tính đăng nhập.</div>
+      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span></div>
+    </article>
+
+    <!-- Thẻ 4 · Video -->
+    <article class="card">
+      <div class="card-top">
+        <span class="label">Video được xem hết</span>
+        <span class="tag">Output</span>
+      </div>
+      <div class="value">41,2%</div>
+      <div class="frac">2.032 / 4.931 lượt người × video</div>
+      <div class="def">Phần video thật sự đã phát ≥ 90% độ dài, đã gộp đoạn trùng. Không dựa vào sự kiện <code>video_ended</code>.</div>
+      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span></div>
+    </article>
+
+    <!-- Thẻ 5 · Trợ giảng AI -->
+    <article class="card">
+      <div class="card-top">
+        <span class="label">Tự gõ câu hỏi cho trợ giảng AI</span>
+        <span class="tag">Output</span>
+      </div>
+      <div class="value">29,7%</div>
+      <div class="frac">175 / 589 người</div>
+      <div class="def">Có ≥ 1 tin tự gõ. <b>Không tính</b> câu app tự điền khi bấm nút (tính cả thì 205/589 = 34,8%).</div>
+      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span><br>Bỏ thêm tin cộc lốc (nhãn Chặng 3): <span class="pending">chờ nhãn</span></div>
+    </article>
+
+    <!-- Thẻ 6 · Sổ hiểu bài -->
+    <article class="card">
+      <div class="card-top">
+        <span class="label">Viết ý trong Sổ hiểu bài</span>
+        <span class="tag outcome">Outcome</span>
+      </div>
+      <div class="value">8%</div>
+      <div class="frac">25 / 314 người</div>
+      <div class="def">Viết ≥ 1 ý trong sổ. Mẫu số: người hoạt động từ 17/11, ngày Sổ ra mắt.</div>
+      <div class="compare">Mở sổ: 113/314 = 36% · <span class="down">▼ chỉ 1 trong 4 người mở sổ có viết</span></div>
+    </article>
+
+  </div>
+
+  <div class="guard">
+    <b>Canh chừng:</b> hỏi lại AI cùng một câu 26/219 = 12% tin đang làm bài · độ trễ AI p90 = 4,7 giây
+  </div>
+
+  <p class="foot">Nguồn số: <code>work/2-metrics-dashboard.md</code>, mục Bộ metric. Luật lọc N1–N5: <code>work/clean/</code>.</p>
+</section>
+
+<section id="phan-b">
+  <div class="section-head">
+    <h2>B. Theo tính năng</h2>
+    <p class="sub">Cho PM từng tính năng. Mỗi biểu đồ trả lời một câu hỏi.</p>
+  </div>
+
+  <!-- B1 · Video -->
+  <div class="chart-card">
+    <p class="chart-title">Video · Người học bỏ dở ở đâu?</p>
+    <p class="chart-q">% lượt người × video còn đang phát tại từng mốc độ dài video · mẫu số: 4.931 lượt có mở video · tính từ các đoạn đã phát, đã gộp đoạn trùng</p>
+    <div class="chart" id="chart-video"></div>
+    <div class="tip" id="tip-video"></div>
+    <p class="read"><b>Đọc:</b> rơi nhiều nhất ngay sau khi mở: 1.996/4.931 lượt (40%) mở mà không phát giây nào. Đã bấm phát thì 10% đầu rơi thêm ~5 điểm, sau đó gần như phẳng tới cuối.</p>
+    <details class="table-view">
+      <summary>Xem bảng số</summary>
+      <table id="table-video"><thead><tr><th>Mốc</th><th>Số lượt</th><th>%</th></tr></thead><tbody></tbody></table>
+    </details>
+  </div>
+
+  <!-- B2 · Trợ giảng AI -->
+  <div class="chart-card">
+    <p class="chart-title">Trợ giảng AI · Người học hỏi ở đoạn nào của bài?</p>
+    <p class="chart-q">Mỗi chấm là một tin tự gõ (đã bỏ câu do nút tự điền) · 838 tin của 155 người, có vị trí trong video và nối được độ dài video · trục ngang: % độ dài video, trục dọc: ngày học</p>
+    <div class="chart" id="chart-ai"></div>
+    <div class="tip" id="tip-ai"></div>
+    <p class="read"><b>Đọc:</b> tin hỏi dồn ở hai đầu, không ở giữa bài. Đầu video: 230 tin ở 0–10%, trong đó 183 tin ở đúng giây 0. Gần cuối: 154 tin ở 94–98%, có thể là lúc câu hỏi kiểm tra hiện ra (chưa kiểm được vì app không ghi sự kiện câu hỏi hiện ra).</p>
+    <details class="table-view">
+      <summary>Xem bảng số</summary>
+      <table id="table-ai"><thead><tr><th>Đoạn video</th><th>Số tin</th><th>%</th></tr></thead><tbody></tbody></table>
+    </details>
+  </div>
+
+  <!-- B3 · Sổ hiểu bài -->
+  <div class="chart-card">
+    <p class="chart-title">Sổ hiểu bài · Từ ngày ra mắt 17/11, ai dùng và dùng tới đâu?</p>
+    <p class="chart-q">Số người mỗi ngày, 17–30/11 · tổng cả kỳ: 113 người mở sổ → 25 người viết ý → 16 người viết lại sau khi Snoop nhận xét · mẫu số: 314 người hoạt động từ 17/11</p>
+    <div class="legend">
+      <span><i style="background:var(--series-1)"></i>Mở sổ</span>
+      <span><i style="background:var(--series-2)"></i>Viết ý</span>
+      <span><i style="background:var(--series-3)"></i>Viết lại sau nhận xét</span>
+    </div>
+    <div class="chart" id="chart-nb"></div>
+    <div class="tip" id="tip-nb"></div>
+    <p class="read"><b>Đọc:</b> 10 ngày đầu mỗi ngày chỉ 4–10 người mở, 0–4 người viết. Ngày 27/11 (thứ Sáu) vọt lên 45 người mở, 9 người viết, 7 người viết lại; chưa rõ lý do (data không ghi buổi lớp hay lời nhắc). Ai đã viết thì phần lớn viết lại: 16/25 người.</p>
+    <details class="table-view">
+      <summary>Xem bảng số</summary>
+      <table id="table-nb"><thead><tr><th>Ngày</th><th>Mở sổ</th><th>Viết ý</th><th>Viết lại</th></tr></thead><tbody></tbody></table>
+    </details>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Số đã tổng hợp: số lượt người × video đang phát tại mốc 0%, 2%, …, 100% độ dài video.
+  const N = 4931;
+  const counts = [2778, 2657, 2603, 2561, 2530, 2508, 2486, 2478, 2465, 2439, 2414, 2402, 2389, 2382, 2380, 2363, 2347, 2336, 2323, 2321, 2309, 2308, 2292, 2282, 2276, 2261, 2245, 2243, 2235, 2231, 2225, 2215, 2215, 2211, 2197, 2192, 2192, 2189, 2186, 2176, 2167, 2160, 2155, 2147, 2135, 2129, 2125, 2100, 2051, 1977, 1975];
+  // Điểm đầu "Mở video" (100%) đặt ở x = -10 để tách khỏi trục 0–100%.
+  const pts = [{ x: -10, lab: "Mở video", n: N }].concat(counts.map((n, i) => ({ x: i * 2, lab: (i * 2) + "%", n })));
+  pts.forEach(p => p.pct = p.n / N * 100);
+
+  const W = 1120, H = 320, m = { l: 48, r: 20, t: 16, b: 40 };
+  const X = x => m.l + (x + 10) / 110 * (W - m.l - m.r);
+  const Y = y => m.t + (100 - y) / 100 * (H - m.t - m.b);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Đường % lượt còn đang xem theo mốc độ dài video, từ 100% khi mở xuống 56% ở đầu video và 40% gần cuối");
+  const el = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; svg.appendChild(e); return e; };
+
+  // Lưới ngang và nhãn trục dọc
+  [0, 25, 50, 75, 100].forEach(v => {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: "var(--grid)", "stroke-width": 1 });
+    el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, v + "%");
+  });
+  el("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "var(--axis)", "stroke-width": 1 });
+  // Nhãn trục ngang
+  el("text", { x: X(-10), y: H - 18, "text-anchor": "middle" }, "Mở");
+  [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].forEach(v => el("text", { x: X(v), y: H - 18, "text-anchor": "middle" }, v + "%"));
+  el("text", { x: (X(0) + X(100)) / 2, y: H - 2, "text-anchor": "middle" }, "Vị trí trong video (% độ dài)");
+
+  // Đoạn "mở → bắt đầu phát": nét đứt, vì không phải đang xem liên tục
+  el("line", { x1: X(-10), y1: Y(100), x2: X(0), y2: Y(pts[1].pct), stroke: "var(--series-1)", "stroke-width": 2, "stroke-dasharray": "4 4" });
+  // Đường chính 0–100%
+  el("path", { d: pts.slice(1).map((p, i) => (i ? "L" : "M") + X(p.x) + " " + Y(p.pct)).join(" "), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" });
+  // Điểm nhấn có ghi số (chọn lọc)
+  [0, 1, 6, 50].forEach(i => {
+    const p = pts[i];
+    el("circle", { cx: X(p.x), cy: Y(p.pct), r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 });
+  });
+  el("text", { class: "note", x: X(-10) + 8, y: Y(100) - 4 }, "100% mở");
+  el("text", { class: "note", x: X(0) + 8, y: Y(pts[1].pct) - 10 }, "56% phát từ đầu video · 40% mở mà không phát giây nào · 4% tua vào giữa");
+  el("text", { class: "note", x: X(10), y: Y(pts[6].pct) + 22 }, "51% ở mốc 10%");
+  el("text", { class: "note", x: X(100) - 4, y: Y(pts[51].pct) + 22, "text-anchor": "end" }, "40% tới cuối");
+
+  // Lớp rê chuột: đường dọc + chấm + hộp số
+  const guide = el("line", { y1: m.t, y2: Y(0), stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+  const dot = el("circle", { r: 5, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" });
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+  const box = document.getElementById("chart-video");
+  box.appendChild(svg);
+  const tip = document.getElementById("tip-video");
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect();
+    const sx = (ev.clientX - r.left) / r.width * W;
+    let best = pts[0];
+    pts.forEach(p => { if (Math.abs(X(p.x) - sx) < Math.abs(X(best.x) - sx)) best = p; });
+    guide.setAttribute("x1", X(best.x)); guide.setAttribute("x2", X(best.x)); guide.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", X(best.x)); dot.setAttribute("cy", Y(best.pct)); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${best.lab}</b><br>${best.n.toLocaleString("vi-VN")} / 4.931 lượt · ${best.pct.toFixed(1).replace(".", ",")}%`;
+    tip.style.display = "block";
+    const card = box.parentElement.getBoundingClientRect();
+    tip.style.left = (ev.clientX - card.left + 12) + "px";
+    tip.style.top = (ev.clientY - card.top - 40) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; guide.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+
+  // Bảng số (mốc 10%)
+  const tb = document.querySelector("#table-video tbody");
+  pts.filter(p => p.x < 0 || p.x % 10 === 0).forEach(p => {
+    tb.insertAdjacentHTML("beforeend", `<tr><td>${p.lab}</td><td>${p.n.toLocaleString("vi-VN")}</td><td>${p.pct.toFixed(1).replace(".", ",")}%</td></tr>`);
+  });
+})();
+</script>
+<script>
+(function () {
+  // Số đã tổng hợp: [vị trí % trong video, ngày học] của từng tin tự gõ. Không có chữ, không có mã người học.
+  const P = [[17.413,26],[13.407,26],[13.407,26],[17.413,26],[17.413,26],[17.413,26],[17.413,26],[0.0,26],[17.413,26],[0.0,26],[17.413,26],[17.413,26],[20.569,26],[17.413,26],[17.413,26],[17.413,26],[17.413,26],[13.884,26],[35.25,26],[0.0,26],[0.0,26],[35.25,26],[0.0,26],[17.413,26],[17.413,26],[20.569,26],[15.378,26],[21.781,26],[20.569,26],[31.196,26],[34.443,26],[34.443,26],[23.524,27],[30.287,1],[30.287,1],[30.287,1],[30.287,1],[56.147,1],[56.147,1],[17.389,1],[56.147,1],[56.147,1],[56.147,1],[94.871,1],[94.871,1],[94.871,1],[45.506,1],[56.147,1],[53.475,1],[38.894,1],[47.71,1],[47.71,1],[86.263,1],[91.902,1],[16.34,1],[19.024,1],[27.668,1],[0.0,4],[7.005,1],[50.582,1],[63.273,1],[87.74,1],[97.382,1],[97.93,2],[38.687,1],[97.93,2],[38.687,1],[56.147,1],[56.147,1],[97.382,1],[98.292,1],[98.292,1],[47.71,1],[54.467,1],[79.344,1],[95.28,1],[85.284,1],[50.582,1],[51.682,2],[83.116,2],[96.611,4],[41.773,4],[46.428,4],[84.867,4],[50.809,4],[51.682,2],[43.694,4],[95.311,2],[49.483,4],[95.311,2],[95.311,2],[68.382,2],[75.538,2],[75.538,2],[97.93,2],[97.93,2],[97.93,2],[96.769,2],[96.769,2],[89.312,2],[89.312,2],[89.312,2],[1.585,1],[0.0,1],[0.0,1],[0.0,1],[87.74,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[43.399,2],[0.0,1],[0.0,1],[0.0,1],[7.005,1],[0.0,1],[8.558,2],[8.558,2],[0.0,1],[1.035,2],[0.0,1],[12.938,2],[0.0,1],[0.0,2],[8.558,2],[40.445,2],[0.0,2],[40.445,2],[40.445,2],[0.0,2],[40.445,2],[0.0,2],[0.0,2],[12.938,2],[12.938,2],[0.0,2],[97.93,2],[12.938,2],[12.938,2],[45.435,1],[0.0,2],[12.938,2],[0.0,4],[95.601,1],[96.611,4],[96.611,4],[96.611,4],[97.382,1],[97.382,1],[67.778,4],[78.077,4],[60.862,1],[60.862,1],[96.611,4],[96.611,4],[96.611,4],[96.611,4],[96.611,4],[96.611,4],[96.611,4],[96.611,4],[96.611,4],[0.0,2],[0.0,2],[0.0,2],[0.0,2],[0.0,2],[0.0,2],[58.601,2],[58.601,2],[97.93,2],[97.93,2],[97.93,2],[93.037,4],[93.037,4],[93.037,4],[49.351,4],[85.476,4],[38.499,4],[49.351,4],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[91.08,1],[91.08,1],[91.08,1],[41.893,4],[91.08,1],[88.357,4],[49.351,4],[4.532,4],[96.787,4],[4.532,4],[34.01,4],[34.01,4],[32.75,4],[32.75,4],[95.301,4],[5.566,4],[96.224,4],[96.224,4],[69.549,4],[96.787,4],[53.676,4],[12.6,4],[14.088,1],[0.0,1],[24.782,4],[48.633,3],[82.264,3],[4.867,1],[52.68,4],[67.379,1],[52.68,4],[0.0,1],[0.0,1],[0.0,3],[23.214,4],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[53.475,1],[82.264,3],[31.879,3],[95.538,3],[95.538,3],[0.0,3],[0.0,3],[0.0,4],[0.0,4],[94.42,1],[72.462,3],[44.235,3],[44.235,3],[33.071,3],[29.503,5],[41.687,3],[41.687,3],[41.687,3],[56.989,3],[56.989,3],[91.712,1],[63.642,1],[63.642,1],[2.333,5],[58.36,1],[43.397,5],[60.362,1],[58.36,1],[60.362,1],[60.362,1],[14.088,1],[95.601,1],[14.088,1],[4.987,5],[50.582,1],[50.582,1],[95.601,1],[50.582,1],[95.28,1],[5.104,3],[9.441,3],[9.441,3],[97.93,2],[46.364,1],[46.364,1],[96.787,4],[96.787,4],[96.99,3],[96.787,4],[56.147,1],[56.147,1],[98.292,1],[98.292,1],[98.292,1],[98.292,1],[98.292,1],[98.292,1],[98.292,1],[98.292,1],[96.701,3],[95.601,1],[4.66,3],[95.601,1],[95.538,3],[69.3,3],[69.3,3],[69.3,3],[69.3,3],[90.603,3],[95.28,1],[91.354,3],[91.354,3],[91.354,3],[91.354,3],[91.354,3],[91.354,3],[91.354,3],[9.441,3],[96.556,3],[96.701,3],[95.538,3],[95.538,3],[95.538,3],[95.538,3],[96.428,3],[96.428,3],[96.556,3],[95.601,1],[95.601,1],[19.238,1],[96.99,3],[96.99,3],[96.99,3],[19.757,3],[43.215,3],[54.733,3],[54.733,3],[0.0,5],[54.733,3],[54.733,3],[54.733,3],[54.733,3],[54.733,3],[0.0,1],[0.0,1],[0.0,1],[8.435,3],[57.045,3],[95.538,3],[95.913,5],[26.474,5],[17.279,3],[34.993,3],[18.142,3],[97.646,5],[11.853,1],[11.853,1],[7.005,1],[49.388,5],[49.388,5],[49.388,5],[88.531,5],[1.16,5],[29.503,5],[29.503,5],[29.503,5],[97.646,5],[97.646,5],[19.061,1],[49.351,4],[2.006,4],[2.006,4],[32.791,4],[32.791,4],[0.0,5],[70.676,5],[56.147,1],[93.74,5],[91.902,1],[91.902,1],[93.74,5],[89.444,5],[95.28,1],[88.732,5],[85.284,1],[97.024,6],[97.024,6],[97.024,6],[1.432,3],[8.302,6],[51.23,6],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[96.769,2],[95.311,2],[92.699,6],[92.699,6],[92.699,6],[50.547,6],[50.547,6],[50.547,6],[63.602,6],[45.435,1],[45.435,1],[45.435,1],[45.435,1],[81.137,6],[81.137,6],[81.137,6],[81.137,6],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,7],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[96.789,7],[2.15,1],[2.15,1],[2.15,1],[2.294,6],[82.498,7],[82.498,7],[82.498,7],[82.498,7],[82.498,7],[96.789,7],[96.789,7],[96.789,7],[2.15,1],[63.693,7],[0.0,6],[0.0,7],[38.917,7],[96.789,7],[0.0,6],[0.0,6],[0.0,6],[0.0,6],[0.0,6],[0.0,6],[0.0,6],[0.0,7],[0.0,3],[0.0,7],[0.0,7],[96.787,4],[96.611,4],[96.611,4],[96.224,4],[96.224,4],[96.224,4],[78.077,4],[62.209,7],[94.193,7],[92.066,7],[92.825,7],[92.825,7],[97.93,2],[40.699,8],[96.272,8],[58.36,1],[95.601,1],[41.606,1],[41.606,1],[45.435,1],[45.435,1],[0.0,8],[0.0,8],[80.883,8],[80.883,8],[80.883,8],[80.883,8],[80.883,8],[94.025,8],[94.025,8],[0.0,8],[0.0,8],[0.0,8],[0.0,8],[39.355,8],[0.0,6],[0.0,8],[0.0,8],[0.0,8],[92.825,7],[48.053,1],[25.433,1],[25.433,1],[96.272,8],[56.147,1],[56.147,1],[29.416,1],[56.147,1],[56.147,1],[87.893,8],[87.893,8],[94.871,1],[94.871,1],[45.435,1],[45.435,1],[45.435,1],[89.743,1],[92.904,8],[27.063,8],[96.272,8],[0.0,1],[23.074,8],[23.074,8],[1.163,9],[1.163,9],[56.147,1],[56.147,1],[10.021,8],[29.016,8],[75.337,9],[75.337,9],[75.337,9],[57.139,8],[57.139,8],[75.337,9],[75.337,9],[75.337,9],[77.149,9],[96.689,9],[96.689,9],[96.689,9],[63.92,2],[67.871,2],[44.242,9],[57.088,9],[38.336,9],[38.336,9],[38.336,9],[38.336,9],[38.336,9],[17.214,9],[74.623,9],[74.623,9],[83.989,9],[83.989,9],[83.989,9],[75.397,3],[0.0,1],[92.904,8],[95.311,2],[95.829,9],[83.252,9],[83.252,9],[95.829,9],[17.214,9],[70.459,9],[93.419,8],[93.419,8],[0.0,8],[85.68,8],[18.124,10],[49.012,10],[96.689,9],[95.829,9],[40.609,9],[45.161,10],[13.746,9],[0.0,9],[78.76,3],[78.76,3],[78.76,3],[78.76,3],[48.571,5],[97.205,11],[97.205,11],[97.205,11],[22.368,11],[10.037,1],[91.589,2],[22.517,13],[39.906,9],[95.829,9],[95.829,9],[95.829,9],[95.829,9],[19.729,9],[4.159,9],[20.795,9],[74.623,9],[0.0,13],[0.0,13],[8.807,13],[28.824,13],[39.321,13],[39.321,13],[39.321,13],[5.128,13],[97.382,1],[87.029,2],[5.717,2],[71.232,2],[64.007,5],[9.106,5],[60.027,3],[27.952,3],[97.382,1],[96.787,4],[96.611,4],[96.224,4],[96.224,4],[19.024,1],[84.56,13],[84.56,13],[84.56,13],[84.56,13],[81.226,13],[18.363,15],[34.503,15],[72.67,15],[48.446,14],[16.684,14],[96.021,15],[97.646,5],[5.644,5],[48.798,5],[95.28,1],[0.0,15],[0.0,15],[0.0,1],[19.869,2],[75.127,4],[0.0,5],[87.74,1],[0.0,15],[19.985,15],[0.0,1],[0.0,1],[1.585,1],[30.112,3],[30.112,3],[57.084,5],[57.084,5],[35.181,2],[35.181,2],[35.181,2],[97.382,1],[76.98,11],[0.0,6],[87.74,1],[87.74,1],[87.74,1],[48.25,1],[55.885,1],[60.36,1],[0.0,6],[0.0,1],[0.0,6],[0.0,1],[19.024,1],[0.0,1],[0.0,1],[21.21,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[1.473,14],[1.473,14],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[1.473,14],[0.0,4],[0.0,4],[1.473,14],[0.0,4],[0.0,4],[56.147,1],[0.0,4],[0.0,4],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[71.733,2],[71.733,2],[84.387,2],[84.387,2],[84.387,2],[84.387,2],[84.387,2],[84.387,2],[84.387,2],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[0.0,1],[84.387,2],[0.0,1],[0.0,1],[84.59,14],[73.381,14],[0.0,1],[0.0,1],[10.239,14],[0.0,7],[0.0,7],[0.0,7],[91.08,1],[55.885,1],[95.858,1],[95.858,1],[95.858,1],[58.858,11],[71.751,1],[58.858,11],[71.751,1],[71.751,1],[71.751,1],[71.751,1],[24.941,1],[0.0,11],[48.266,2],[9.662,15],[34.84,14],[46.872,14],[74.79,14],[0.0,4],[0.0,4],[38.687,1],[0.0,1],[94.42,1],[22.517,13],[22.517,13],[0.0,12],[11.003,14],[22.517,13],[1.16,5],[53.09,14],[22.26,5],[61.899,14],[71.8,5],[67.255,5],[61.899,14],[84.59,14],[96.644,14],[80.878,14],[80.878,14],[80.878,14],[80.878,14],[1.16,5],[80.878,14],[80.878,14],[60.051,14],[0.0,7],[78.24,14],[78.24,14],[24.924,14],[24.924,14],[16.479,7],[50.871,9],[0.0,15],[0.0,15],[0.0,1],[0.0,4],[0.0,14],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[0.0,4],[83.45,1],[74.089,1],[24.001,1],[24.001,1],[24.001,1],[24.001,1],[24.001,1],[0.0,1],[0.0,9],[1.937,9],[87.74,1],[87.74,1],[15.442,3],[15.442,3],[0.0,3],[0.0,3],[0.0,3],[0.0,9],[0.0,9],[33.658,1],[53.834,1],[66.115,14],[76.375,14],[46.872,14],[33.658,1],[48.25,1],[98.292,1],[98.292,1],[98.292,1],[95.601,1],[56.147,1],[56.147,1],[89.743,1],[89.743,1],[94.871,1],[94.871,1],[94.871,1],[85.284,1],[45.435,1],[0.0,1],[0.0,1],[94.42,1],[96.644,14],[96.644,14],[96.644,14],[96.644,14],[96.644,14],[96.644,14],[54.647,14],[94.525,14],[94.525,14],[94.525,14],[12.437,14],[86.828,14],[95.555,14],[95.555,14],[95.555,14],[95.555,14],[95.555,14],[95.555,14],[36.107,14],[95.63,14],[30.287,1]];
+  const W = 1120, H = 470, m = { l: 64, r: 20, t: 28, b: 40 };
+  const histH = 90, gap = 18;                     // dải cột đếm ở trên
+  const plotTop = m.t + histH + gap;
+  const X = x => m.l + x / 100 * (W - m.l - m.r);
+  const Y = d => plotTop + (d - 0.5) / 27 * (H - plotTop - m.b);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Biểu đồ chấm vị trí tin hỏi AI trong video theo ngày học; tin dồn ở 0–10% và 94–98% độ dài video");
+  const el = (tag, a, text, parent) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; (parent || svg).appendChild(e); return e; };
+
+  // Dải cột: số tin theo khúc 10% (0–10% gồm cả giây 0; mỗi khúc gồm mốc trên)
+  const bin = x => x <= 10 ? 0 : Math.min(9, Math.ceil(x / 10) - 1);
+  const bins = Array(10).fill(0);
+  P.forEach(([x]) => bins[bin(x)]++);
+  const maxB = Math.max(...bins);
+  const bw = (W - m.l - m.r) / 10;
+  el("text", { x: m.l, y: 12 }, "Số tin theo khúc 10% độ dài video");
+  bins.forEach((n, i) => {
+    const h = n / maxB * (histH - 24), x0 = m.l + i * bw + 1, y0 = m.t + histH - h;
+    const r = el("path", { d: `M${x0} ${m.t + histH} V${y0 + 4} Q${x0} ${y0} ${x0 + 4} ${y0} H${x0 + bw - 6} Q${x0 + bw - 2} ${y0} ${x0 + bw - 2} ${y0 + 4} V${m.t + histH} Z`, fill: "var(--series-1)", opacity: 0.85 });
+    el("text", { x: x0 + bw / 2 - 1, y: y0 - 4, "text-anchor": "middle", class: (n === maxB || i === 9) ? "note" : "" }, n);
+    r.dataset.tip = `<b>${i * 10}–${i * 10 + 10}%</b><br>${n} / ${P.length} tin · ${(n / P.length * 100).toFixed(1).replace(".", ",")}%`;
+  });
+  el("line", { x1: m.l, x2: W - m.r, y1: m.t + histH, y2: m.t + histH, stroke: "var(--axis)" });
+
+  // Lưới & trục của biểu đồ chấm
+  [1, 5, 10, 15, 20, 25].forEach(d => {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(d), y2: Y(d), stroke: "var(--grid)" });
+    el("text", { x: m.l - 8, y: Y(d) + 4, "text-anchor": "end" }, "Ngày " + d);
+  });
+  [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].forEach(v => {
+    el("line", { x1: X(v), x2: X(v), y1: plotTop, y2: H - m.b, stroke: "var(--grid)" });
+    el("text", { x: X(v), y: H - 18, "text-anchor": "middle" }, v + "%");
+  });
+  el("text", { x: (X(0) + X(100)) / 2, y: H - 2, "text-anchor": "middle" }, "Vị trí trong video khi gửi tin (% độ dài)");
+
+  // Chấm: lệch dọc nhẹ, cố định theo thứ tự, để chấm trùng không đè hẳn lên nhau
+  const g = el("g", {});
+  P.forEach(([x, d], i) => {
+    const j = ((i * 37) % 11 - 5) / 5 * 0.32;
+    el("circle", { cx: X(x), cy: Y(d + j), r: 3.2, fill: "var(--series-1)", "fill-opacity": 0.35 }, null, g);
+  });
+
+  // Ghi chú hai cụm
+  el("rect", { x: X(94), y: plotTop - 4, width: X(98) - X(94), height: H - m.b - plotTop + 4, fill: "none", stroke: "var(--text-secondary)", "stroke-dasharray": "3 3", rx: 4 });
+  el("text", { class: "note", x: X(94) - 6, y: plotTop + 10, "text-anchor": "end" }, "94–98%: 154 tin");
+  el("text", { class: "note", x: X(0) + 8, y: plotTop + 10 }, "giây 0: 183 tin");
+
+  // Rê chuột: cột → số khúc; vùng chấm → số tin trong ô (khúc 10% × ngày)
+  const box = document.getElementById("chart-ai");
+  box.appendChild(svg);
+  const tip = document.getElementById("tip-ai");
+  svg.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect();
+    const sx = (ev.clientX - r.left) / r.width * W, sy = (ev.clientY - r.top) / r.height * H;
+    let html = "";
+    if (ev.target.dataset && ev.target.dataset.tip) html = ev.target.dataset.tip;
+    else if (sx >= m.l && sx <= W - m.r && sy >= plotTop && sy <= H - m.b) {
+      const xp = (sx - m.l) / (W - m.l - m.r) * 100, k = Math.min(9, Math.floor(xp / 10));
+      const day = Math.round((sy - plotTop) / (H - plotTop - m.b) * 27 + 0.5);
+      const n = P.filter(([x, d]) => d === day && bin(x) === k).length;
+      html = `<b>Ngày ${day} · ${k * 10}–${k * 10 + 10}%</b><br>${n} tin`;
+    }
+    if (!html) { tip.style.display = "none"; return; }
+    tip.innerHTML = html; tip.style.display = "block";
+    const card = box.parentElement.getBoundingClientRect();
+    tip.style.left = (ev.clientX - card.left + 12) + "px";
+    tip.style.top = (ev.clientY - card.top - 40) + "px";
+  });
+  svg.addEventListener("mouseleave", () => tip.style.display = "none");
+
+  const tb = document.querySelector("#table-ai tbody");
+  bins.forEach((n, i) => tb.insertAdjacentHTML("beforeend", `<tr><td>${i * 10}–${i * 10 + 10}%</td><td>${n}</td><td>${(n / P.length * 100).toFixed(1).replace(".", ",")}%</td></tr>`));
+})();
+</script>
+<script>
+(function () {
+  // Số đã tổng hợp: số người mỗi ngày (file 08 mở sổ; file 07 viết ý, viết lại khi so_lan_nho_nhan_xet ≥ 2).
+  const D = {"d":["2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30"],"mo":[10,10,8,7,4,7,9,5,8,8,45,11,7,7],"viet":[3,1,1,1,0,2,1,1,2,4,9,0,1,2],"viet_lai":[1,0,1,0,0,1,0,1,2,3,7,0,1,1]};
+  const S = [["mo", "Mở sổ", "var(--series-1)"], ["viet", "Viết ý", "var(--series-2)"], ["viet_lai", "Viết lại", "var(--series-3)"]];
+  const W = 1120, H = 300, m = { l: 64, r: 20, t: 24, b: 40 };
+  const n = D.d.length, gw = (W - m.l - m.r) / n, bw = 12, gapB = 2;
+  const maxV = 50;
+  const Y = v => m.t + (1 - v / maxV) * (H - m.t - m.b);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Cột theo ngày 17–30/11: số người mở sổ, viết ý, viết lại; đỉnh ngày 27/11 với 45 người mở");
+  const el = (tag, a, text) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+
+  [0, 10, 20, 30, 40, 50].forEach(v => {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v ? "var(--grid)" : "var(--axis)" });
+    el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, v);
+  });
+  el("text", { x: 14, y: m.t - 8 }, "Số người");
+
+  const bars = [];
+  D.d.forEach((day, i) => {
+    const gx = m.l + i * gw, label = day.slice(8, 10) + "/" + day.slice(5, 7);
+    const x0 = gx + (gw - (3 * bw + 2 * gapB)) / 2;
+    S.forEach(([k, name, col], j) => {
+      const v = D[k][i], x = x0 + j * (bw + gapB), y = Y(v), h = Y(0) - y;
+      if (v > 0) {
+        const r = Math.min(4, h);
+        el("path", { d: `M${x} ${Y(0)} V${y + r} Q${x} ${y} ${x + r} ${y} H${x + bw - r} Q${x + bw} ${y} ${x + bw} ${y + r} V${Y(0)} Z`, fill: col });
+      }
+    });
+    el("text", { x: gx + gw / 2, y: H - 20, "text-anchor": "middle", class: day.endsWith("27") ? "note" : "" }, label);
+    bars.push({ gx, i, label });
+  });
+  el("text", { x: (W + m.l) / 2, y: H - 2, "text-anchor": "middle" }, "Ngày (tháng 11/2026)");
+
+  // Ghi chú ngày 27/11
+  const i27 = D.d.indexOf("2026-11-27");
+  const xs = m.l + i27 * gw + gw / 2;
+  el("text", { class: "note", x: xs - 30, y: Y(45) + 4, "text-anchor": "end" }, "27/11: 45 mở · 9 viết · 7 viết lại");
+
+  // Rê chuột theo từng ngày
+  const box = document.getElementById("chart-nb");
+  box.appendChild(svg);
+  const tip = document.getElementById("tip-nb");
+  const band = el("rect", { y: m.t, height: Y(0) - m.t, width: gw, fill: "var(--text-secondary)", opacity: 0, "pointer-events": "none" });
+  svg.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect();
+    const sx = (ev.clientX - r.left) / r.width * W;
+    const i = Math.floor((sx - m.l) / gw);
+    if (i < 0 || i >= n) { tip.style.display = "none"; band.setAttribute("opacity", 0); return; }
+    band.setAttribute("x", m.l + i * gw); band.setAttribute("opacity", 0.08);
+    tip.innerHTML = `<b>${bars[i].label}</b><br>Mở sổ: ${D.mo[i]} người<br>Viết ý: ${D.viet[i]} người<br>Viết lại: ${D.viet_lai[i]} người`;
+    tip.style.display = "block";
+    const card = box.parentElement.getBoundingClientRect();
+    tip.style.left = (ev.clientX - card.left + 12) + "px";
+    tip.style.top = (ev.clientY - card.top - 70) + "px";
+  });
+  svg.addEventListener("mouseleave", () => { tip.style.display = "none"; band.setAttribute("opacity", 0); });
+
+  const tb = document.querySelector("#table-nb tbody");
+  D.d.forEach((day, i) => tb.insertAdjacentHTML("beforeend", `<tr><td>${day.slice(8, 10)}/${day.slice(5, 7)}</td><td>${D.mo[i]}</td><td>${D.viet[i]}</td><td>${D.viet_lai[i]}</td></tr>`));
+  tb.insertAdjacentHTML("beforeend", `<tr><td><b>Cả kỳ (người khác nhau)</b></td><td><b>113</b></td><td><b>25</b></td><td><b>16</b></td></tr>`);
+})();
+</script>
+
+<!-- C. Phân nhóm người dùng: Chặng 4 -->
+
+</body>
+</html>

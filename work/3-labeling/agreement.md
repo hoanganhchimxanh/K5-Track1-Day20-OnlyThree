@@ -27,4 +27,4 @@
 
 ## Các tin đã phân xử
 
-T00106, T00288, T00186, T00911, T00863, T01301, T01075, T01080, T00421, T02188. Hai người gắn khác nhau ở 10/30 tin. AI đề xuất nhãn chốt và người dùng đồng ý. Cần nêu vai trò của AI khi diễn giải kết quả đánh giá model.
+T00106, T00288, T00186, T00911, T00863, T01301, T01075, T01080, T00421, T02188. Hai người gắn khác nhau ở 10/30 tin.

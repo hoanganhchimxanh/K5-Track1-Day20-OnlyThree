@@ -62,6 +62,32 @@ Mã tin và nhãn cho đủ 18 tin (không kèm chữ gốc): [`pro3-hand-labels
 | T01778 | Có tóm tắt cấu trúc Quick Problem Card, nhưng tự giới hạn ở phần hiện tại và hoãn tóm tắt phần còn lại. | Một phần; chưa đáp ứng trọn yêu cầu tổng hợp bài |
 | T01909 | Giải thích phép so sánh tổng chi phí chatbot/agent bằng số cụ thể; mạch lạc và gắn với lỗi chọn đáp án. | Đạt |
 
+## Chân dung Pro User #4 · HVFE6ABE
+
+| Học lúc nào, bao lâu một lần | Hỏi gì, ở đâu | Nhãn A của 51 tin (đã đọc toàn bộ file 05 trong cửa sổ) | Sâu thật hay chỉ nhắn nhiều | Dùng AI để hiểu hay lấy đáp án | Chấm 5 câu trả lời AI |
+|---|---|---|---|---|---|
+| Có dấu vết 15 ngày, từ 09/11 đến 25/11; 18 lần `session_started`. Học nhiều nhất buổi sáng (6–12 giờ) và buổi tối (18–24 giờ). Đi hết ngày học 1–12, rồi **quay lại ôn ngày 1–2** vào 16/11, 23–25/11. | 47 tin ở khung Snoop dưới video, 4 tin trả lời bạn học AI (Ducky, Cụt, Naveen). Hỏi khái niệm (RAG, top-p, RLHF), hỏi "vì sao" và xin ví dụ áp vào tình huống của mình. 11 tin là nút "Vì sao mình chọn sai câu này?" sau câu kiểm tra, 17 tin là nút bôi đen slide "giải thích giúp mình đoạn này". Dẫn chứng: T00830–T00834, T01431–T01433, T01490–T01491. | `bam_nut` 30 · `tu_hoi` 10 · `hoi_sau` 7 · `neu_y_rieng` 3 · `dap_ngan` 1 · `coc_loc` 0 · `ngoai_bai` 0. Mã theo nhãn: [`pro4-labels.csv`](pro4-labels.csv). Trong 30 `bam_nut`: 28 tin khớp hai mẫu nút, T01425 chép nguyên câu gợi ý slide (luật 10), T01877 nghi là mẫu câu do Sổ hiểu bài sinh ra (xem dưới). | **Nhắn nhiều qua nút, nhưng khi tự gõ thì sâu.** 21 tin không gắn `bam_nut` có 7 `hoi_sau` (hỏi tiếp "vậy…", xin phân tích kỹ hơn, T00831, T01433) và 3 `neu_y_rieng` có lý do hoặc ví dụ thật (T00972: lấy việc nhờ agent đẩy file lên GitHub làm ví dụ). Tự đặt phép so sánh để kiểm cách hiểu: tin nhắn người–người (T01491), thẻ sinh viên (T01681). | **Dùng AI để hiểu.** Sau câu sai thường bấm nút xem giải thích, nhưng có lúc hỏi tiếp khái niệm (T01707). Trong Sổ, tự viết lại 19 ý bằng lời mình và viết lại sau nhận xét; nhiều ý còn hiểu nhầm (xem dưới), tức là Sổ làm lộ ra chỗ chưa hiểu. | Trong mẫu 5 câu: **1 đạt**, **1 một phần**, **3 không đạt**. Chi tiết bên dưới. |
+
+*Nhãn A của 51 tin do Claude gắn theo bộ nhãn A, Hồng Hạnh đọc lại; 5 tin lưỡng lự có ghi lý do khi gắn (T00834, T00903, T01491, T01681, T01877).*
+
+### Đọc log video và Sổ của Pro #4
+
+- File 04 có 651 dấu vết: 140 lần mở video, 346 lần gửi đoạn đã phát, 93 lần tua, 72 sự kiện video kết thúc. Có 57 cặp người × video; **53 cặp đạt ≥90%** theo N3 (93%), cao hơn nhiều mức chung 41,2%. Luôn xem tốc độ 1×, không lần tua nào nhảy qua câu hỏi. 140 lần gửi đoạn có `ly_do_ghi=hidden` (đổi tab hoặc thu nhỏ), nên tỷ lệ xem hết vẫn chỉ đo phát lại trong player.
+- File 07 có **19 ý trong Sổ** (17 ý chế độ viết, 2 ý ôn tập), tất cả viết trong hai buổi: tối 24/11 (8 ý ngày học 1) và sáng 25/11 (11 ý ngày học 2). Đây là lúc **ôn lại bài cũ**, không phải học bài mới. 9/19 ý có nhận xét ≥ 2 lần, tức là viết lại sau khi Snoop nhận xét.
+- Snoop chỉ ra nhiều chỗ hiểu nhầm mà chat không lộ ra: knowledge cutoff bị hiểu thành giới hạn token đầu ra (ý `d01-p3-knowledge-cutoff`), cho rằng model tự có memory (ý `d01-p5-khong-luu-trang-thai`), nhầm hai ô "đúng là không cần" với "báo đúng" (ý `d02-p5-bon-ket-qua`). Đây là ví dụ Sổ đo được mức hiểu, không chỉ mức hoạt động.
+- File 08: 17 lần mở Sổ, 29 lần nhận xét, 10 lần nghe lại đoạn giảng của một ý; 52/56 sự kiện rơi vào 24–25/11.
+- **Phát hiện tracking:** T01877 gửi lúc 22:40 ngày 24/11, đúng một phút sau khi viết ý `d01-p1-ai-ml-llm`, với câu mở đầu "Mình chưa rõ ý…" kèm tên ý rồi bỏ dở. Cả file 05 có 6 tin cùng mẫu này của 5 người. Nhiều khả năng đây là **nút thứ ba, đi từ Sổ hiểu bài sang Snoop**, mà mô tả data chưa ghi. Snoop lại trả lời như đang chấm câu kiểm tra, không giải thích ý người học hỏi.
+
+### Chấm 5 câu trả lời AI
+
+| Mã tin | Đánh giá câu trả lời | Kết quả |
+|---|---|---|
+| T00830 | Trả lời đúng câu "vì sao bài toán được giao chỉ là triệu chứng", có ví dụ và nối với nội dung bài. | Đạt |
+| T00833 | Từ chối vì cho rằng bài "chỉ giới thiệu lớp học", trong khi cùng video đó AI vừa định nghĩa hai khái niệm ở T00832. | Không đạt; từ chối nhầm, nhầm ngữ cảnh bài |
+| T00834 | Người học hỏi lại cách khác, AI từ chối lần hai với cùng lý do sai. | Không đạt; từ chối nhầm lần hai |
+| T00972 | Người học nêu ý có ví dụ thật; bạn học AI khen một câu rồi chèn lời chào lạc đề, không phản hồi ý. | Không đạt; lạc đề |
+| T01707 | Hỏi confusion matrix tính thế nào; AI lặp lời giải câu kiểm tra (precision/recall), không giải thích ma trận. | Một phần; chưa trả lời đúng điều được hỏi |
+
 ## So với số đông
 
 Về số lượng, Pro có tỷ lệ xem hết video cao hơn Học đều (88,9% so với 51,6%) và có nhiều tin tự viết hơn (497/45 người so với 393/221 người). Tuy nhiên, Pro #3 cho thấy tin tự viết không đồng nghĩa với tương tác sâu: trong 18 tin, 7 là do nút và chỉ 1 được gắn `hoi_sau`. Dữ liệu Sổ nhỏ và chỉ mới có từ 17/11; không nên kết luận nhóm Pro nói chung học sâu hơn chỉ từ tỷ lệ dùng tính năng.

@@ -100,6 +100,19 @@
   details.table-view table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
   details.table-view td, details.table-view th { padding: 2px 12px 2px 0; text-align: right; }
   .read { font-size: 14px; margin: 8px 0 0; }
+  .seg-share { display: flex; height: 28px; gap: 2px; margin: 6px 0 4px; }
+  .seg-share div { border-radius: 4px; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; padding-left: 8px; white-space: nowrap; overflow: hidden; }
+  .seg-panels { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+  @media (max-width: 900px) { .seg-panels { grid-template-columns: 1fr; } }
+  .seg-panel h4 { margin: 0 0 2px; font-size: 14px; }
+  .seg-panel .chart-q { margin-bottom: 8px; }
+  .hbar { display: grid; grid-template-columns: 64px 1fr auto; white-space: nowrap; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .hbar .track { height: 12px; background: var(--grid); border-radius: 0 4px 4px 0; }
+  .hbar .fill { height: 12px; border-radius: 0 4px 4px 0; }
+  .hbar .val { color: var(--text-primary); }
+  .seg-table { border-collapse: collapse; font-size: 13px; width: 100%; font-variant-numeric: tabular-nums; }
+  .seg-table th, .seg-table td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+  .seg-table th:first-child, .seg-table td:first-child { text-align: left; }
   .insights { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 900px) { .insights { grid-template-columns: 1fr; } }
   .ins { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; font-size: 14px; }
@@ -482,6 +495,64 @@
 })();
 </script>
 
+<section id="phan-c">
+  <div class="section-head">
+    <h2>C. Phân nhóm người dùng</h2>
+    <p class="sub">Cho đội tăng trưởng. 589 người hoạt động chia 3 nhóm theo nhịp học (số ngày, số tuần có hoạt động). Nguồn: <code>hoang-anh-data/segment_summary.csv</code>.</p>
+  </div>
+  <div class="chart-card">
+    <p class="chart-title">Ba nhóm chiếm bao nhiêu người học?</p>
+    <p class="chart-q">Ghé qua: &lt; 3 ngày hoạt động hoặc chỉ 1 tuần · Học đều: ≥ 3 ngày và ≥ 2 tuần · Pro user: ≥ 5 ngày, ≥ 3 tuần và có ≥ 3 tin tự gõ hoặc dùng Sổ</p>
+    <div class="seg-share">
+      <div style="flex:323;background:var(--series-1)" title="Ghé qua: 323/589 = 54,8%">Ghé qua · 323 người · 54,8%</div>
+      <div style="flex:221;background:var(--series-2)" title="Học đều: 221/589 = 37,5%">Học đều · 221 · 37,5%</div>
+      <div style="flex:45;background:var(--series-3)" title="Pro user: 45/589 = 7,6%">45 · 7,6%</div>
+    </div>
+    <div class="legend" style="margin-top:6px">
+      <span><i style="background:var(--series-1)"></i>Ghé qua</span>
+      <span><i style="background:var(--series-2)"></i>Học đều</span>
+      <span><i style="background:var(--series-3)"></i>Pro user</span>
+    </div>
+
+    <div class="seg-panels">
+      <div class="seg-panel">
+        <h4>Video · có ≥ 1 video xem hết</h4>
+        <p class="chart-q">Mẫu số: số người trong nhóm · TB video xem hết/người: 0,5 · 5,0 · 17,1</p>
+      <div class="hbar" title="Ghé qua: 42/323 = 13,0%"><span>Ghé qua</span><div class="track"><div class="fill" style="width:13.0%;background:var(--series-1)"></div></div><span class="val">42/323 = 13,0%</span></div>
+      <div class="hbar" title="Học đều: 114/221 = 51,6%"><span>Học đều</span><div class="track"><div class="fill" style="width:51.6%;background:var(--series-2)"></div></div><span class="val">114/221 = 51,6%</span></div>
+      <div class="hbar" title="Pro user: 40/45 = 88,9%"><span>Pro user</span><div class="track"><div class="fill" style="width:88.9%;background:var(--series-3)"></div></div><span class="val">40/45 = 88,9%</span></div>
+      </div>
+      <div class="seg-panel">
+        <h4>Trợ giảng AI · có ≥ 1 tin tự gõ</h4>
+        <p class="chart-q">Mẫu số: số người trong nhóm · số tin tự gõ: 220 · 393 · 497</p>
+      <div class="hbar" title="Ghé qua: 59/323 = 18,3%"><span>Ghé qua</span><div class="track"><div class="fill" style="width:18.3%;background:var(--series-1)"></div></div><span class="val">59/323 = 18,3%</span></div>
+      <div class="hbar" title="Học đều: 74/221 = 33,5%"><span>Học đều</span><div class="track"><div class="fill" style="width:33.5%;background:var(--series-2)"></div></div><span class="val">74/221 = 33,5%</span></div>
+      <div class="hbar" title="Pro user: 42/45 = 93,3%"><span>Pro user</span><div class="track"><div class="fill" style="width:93.3%;background:var(--series-3)"></div></div><span class="val">42/45 = 93,3%</span></div>
+      </div>
+      <div class="seg-panel">
+        <h4>Sổ hiểu bài · viết hoặc nhờ nhận xét</h4>
+        <p class="chart-q">Mẫu số: người trong nhóm hoạt động từ 17/11 (85 · 186 · 43)</p>
+      <div class="hbar" title="Ghé qua: 6/85 = 7,1%"><span>Ghé qua</span><div class="track"><div class="fill" style="width:7.1%;background:var(--series-1)"></div></div><span class="val">6/85 = 7,1%</span></div>
+      <div class="hbar" title="Học đều: 12/186 = 6,5%"><span>Học đều</span><div class="track"><div class="fill" style="width:6.5%;background:var(--series-2)"></div></div><span class="val">12/186 = 6,5%</span></div>
+      <div class="hbar" title="Pro user: 7/43 = 16,3%"><span>Pro user</span><div class="track"><div class="fill" style="width:16.3%;background:var(--series-3)"></div></div><span class="val">7/43 = 16,3%</span></div>
+      </div>
+    </div>
+    <p class="read"><b>Đọc:</b> hơn một nửa người học chỉ ghé qua, và chỉ 13% trong số đó từng xem hết một video. Học đều xem hết gấp 4 lần Ghé qua (51,6% so với 13,0%). Sổ hiểu bài thấp ở mọi nhóm, kể cả Học đều (6,5%). <b>Lưu ý:</b> nhóm Pro được chọn một phần nhờ có dùng AI hoặc Sổ, nên cột AI và Sổ của Pro cao là do cách chia, không phải bằng chứng tính năng hiệu quả.</p>
+    <details class="table-view">
+      <summary>Xem bảng số</summary>
+      <table class="seg-table">
+        <thead><tr><th>Nhóm</th><th>Số người</th><th>% / 589</th><th>Ngày hoạt động TB</th><th>Có video xem hết</th><th>Có tin tự gõ</th><th>Tin tự gõ</th><th>Viết/nhờ nhận xét Sổ</th></tr></thead>
+        <tbody>
+          <tr><td>Ghé qua</td><td>323</td><td>54,8%</td><td>1,5</td><td>42 (13,0%)</td><td>59 (18,3%)</td><td>220</td><td>6/85 (7,1%)</td></tr>
+          <tr><td>Học đều</td><td>221</td><td>37,5%</td><td>5,2</td><td>114 (51,6%)</td><td>74 (33,5%)</td><td>393</td><td>12/186 (6,5%)</td></tr>
+          <tr><td>Pro user</td><td>45</td><td>7,6%</td><td>9,4</td><td>40 (88,9%)</td><td>42 (93,3%)</td><td>497</td><td>7/43 (16,3%)</td></tr>
+          <tr><td><b>Tổng</b></td><td><b>589</b></td><td>100%</td><td></td><td>196</td><td>175</td><td>1.110</td><td>25/314</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
 <section id="insight">
   <div class="section-head">
     <h2>Ba insight</h2>
@@ -521,7 +592,7 @@
   <p class="foot">Giả thuyết 2 (viết Sổ → xem hết nhiều hơn) chưa đủ data: mới 25 người viết Sổ trong 14 ngày.</p>
 </section>
 
-<!-- C. Phân nhóm người dùng: Chặng 4 -->
+
 
 </body>
 </html>

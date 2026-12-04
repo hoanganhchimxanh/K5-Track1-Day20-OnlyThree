@@ -6,7 +6,7 @@
 
 | Nhóm | Định nghĩa tính được | Số người | % trên 589 người hoạt động |
 |---|---|---:|---:|
-| **Ghé qua** | Tập người hoạt động còn lại sau khi xếp Học đều và Pro: <3 ngày hoạt động; hoặc chỉ hoạt động trong 1 tuần; hoặc đạt nhịp ≥3 tuần nhưng chưa đạt ngưỡng AI/Sổ của Pro. | 323 | 54,8% |
+| **Ghé qua** | Tập người hoạt động còn lại sau khi xếp Học đều và Pro: <3 ngày hoạt động, hoặc chỉ hoạt động trong 1 tuần. | 323 | 54,8% |
 | **Học đều** | Có hoạt động trong ≥3 ngày và ≥2 tuần khác nhau, nhưng chưa đạt tiêu chí Pro. | 221 | 37,5% |
 | **Pro user** | Có hoạt động trong ≥5 ngày và ≥3 tuần; đồng thời có ≥3 tin tự viết (bỏ hai mẫu nút đã biết) **hoặc** đã viết/nhờ nhận xét ≥1 ý Sổ hiểu bài từ 17/11. | 45 | 7,6% |
 
@@ -41,7 +41,7 @@ Danh sách hồ sơ, chỉ gồm số đếm và mã giả: [`dashboard/hoang-an
 
 | Học lúc nào, bao lâu một lần | Hỏi gì, ở đâu | Nhãn A của 18 tin (đã đọc toàn bộ file 05 trong cửa sổ) | Sâu thật hay chỉ nhắn nhiều | Dùng AI để hiểu hay lấy đáp án | Chấm 5 câu trả lời AI |
 |---|---|---|---|---|---|
-| Có dấu vết 16 ngày trong 5 tuần, từ 13/11 đến 28/11; 15 lần `session_started`. Tin chat xuất hiện 6 ngày (15–26/11), quanh ngày học 1–4. | 5 tin trả lời Ducky/Naveen trong thảo luận bạn học; 13 tin ở khung Snoop dưới video. Có hỏi khái niệm, xin tổng hợp bài, nói chưa hiểu; cũng có 7 tin do nút hỏi lời giải sau khi sai. Dẫn chứng: T01408–T01412, T01776–T01778, T01829. | `bam_nut` 7 · `dap_ngan` 6 · `tu_hoi` 4 · `hoi_sau` 1 · `neu_y_rieng` 0 · `ngoai_bai` 0 · `coc_loc` 0. Mã theo nhãn: bam_nut T01493, T01496, T01497, T01821, T01822, T01908, T01909; dap_ngan T01408–T01412, T01494; tu_hoi T01495, T01776, T01777, T01829; hoi_sau T01778. | **Hoạt động cao, chiều sâu còn hạn chế.** Trong 11 tin không do nút, chỉ một tin là hỏi tiếp vì chưa hiểu (T01778); không có tin tự nêu lý do, ví dụ hay phản biện. Năm câu trả lời bạn học AI đều ngắn, theo lượt hỏi đáp. | Có dấu hiệu dùng AI để hiểu khái niệm và làm rõ bài (T01776, T01778, T01829), nhưng phần lớn tương tác là trả lời ngắn hoặc bấm nút xem giải thích sau câu sai. Không đủ chứng cứ nói người học chỉ lấy đáp án; cũng chưa thấy tự diễn giải lại bằng lời mình. | Trong mẫu 5 câu: **3 đạt rõ**, **2 chỉ đạt một phần**. Chi tiết bên dưới. |
+| Có dấu vết 16 ngày trong 3 tuần, từ 13/11 đến 28/11; 15 lần `session_started`. Tin chat xuất hiện 6 ngày (15–26/11), quanh ngày học 1–4. | 5 tin trả lời Ducky/Naveen trong thảo luận bạn học; 13 tin ở khung Snoop dưới video. Có hỏi khái niệm, xin tổng hợp bài, nói chưa hiểu; cũng có 7 tin do nút hỏi lời giải sau khi sai. Dẫn chứng: T01408–T01412, T01776–T01778, T01829. | `bam_nut` 7 · `dap_ngan` 6 · `tu_hoi` 4 · `hoi_sau` 1 · `neu_y_rieng` 0 · `ngoai_bai` 0 · `coc_loc` 0. Mã theo nhãn: bam_nut T01493, T01496, T01497, T01821, T01822, T01908, T01909; dap_ngan T01408–T01412, T01494; tu_hoi T01495, T01776, T01777, T01829; hoi_sau T01778. | **Hoạt động cao, chiều sâu còn hạn chế.** Trong 11 tin không do nút, chỉ một tin là hỏi tiếp vì chưa hiểu (T01778); không có tin tự nêu lý do, ví dụ hay phản biện. Năm câu trả lời bạn học AI đều ngắn, theo lượt hỏi đáp. | Có dấu hiệu dùng AI để hiểu khái niệm và làm rõ bài (T01776, T01778, T01829), nhưng phần lớn tương tác là trả lời ngắn hoặc bấm nút xem giải thích sau câu sai. Không đủ chứng cứ nói người học chỉ lấy đáp án; cũng chưa thấy tự diễn giải lại bằng lời mình. | Trong mẫu 5 câu: **3 đạt rõ**, **2 chỉ đạt một phần**. Chi tiết bên dưới. |
 
 Mã tin và nhãn cho đủ 18 tin (không kèm chữ gốc): [`pro3-hand-labels.csv`](pro3-hand-labels.csv).
 

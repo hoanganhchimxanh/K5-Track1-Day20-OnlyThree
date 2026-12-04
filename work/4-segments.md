@@ -98,18 +98,16 @@ Về số lượng, Pro có tỷ lệ xem hết video cao hơn Học đều (88,
 
 ## Trả lời sếp (Bước 3)
 
-*(Hồng Hạnh tổng hợp kết luận và chọn ba con số dashboard sau khi ghép Phần C.)*
-
 **Câu hỏi:** Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?
 
-**Kết luận** (Có / Không / Chưa đủ chứng cứ):
+**Kết luận: Chưa đủ chứng cứ.** Chỉ 1/3 người học từng xem hết một video; người tự hỏi AI quay lại nhiều hơn nhưng đó mới là tương quan; và log không ghi người học trả lời đúng hay sai, nên chưa đo được "hiểu bài".
 
 | Con số chứng minh | Định nghĩa | Mẫu số |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| **196/589 = 33,3%** người học từng xem hết ≥ 1 video. Hơn một nửa (323/589 = 54,8%) chỉ ghé qua, và trong nhóm này chỉ 13% xem hết một video | Phần video thật sự đã phát ≥ 90% độ dài, đã gộp đoạn trùng (luật N3, không dùng `video_ended`) | 589 người học thật (N1) có hoạt động 06/10–30/11 (N2) |
+| **55,4% so với 38,0%** quay lại tuần sau: 56/101 người có tự gõ hỏi AI ở tuần bắt đầu, so với 161/424 người không tự gõ | Có core action (mở video, tin tự gõ, thao tác Sổ) ở tuần ngay sau tuần bắt đầu; tin tự gõ đã bỏ câu do nút tự điền | 525 người có tuần bắt đầu ≤ 16–22/11 (đủ một tuần theo dõi). Ở nhóm bắt đầu 02–08/11 không thấy khác biệt (8/12 so với 37/56), nên đây là tương quan, chưa phải nhân quả |
+| **4/10** câu trả lời AI đạt khi nhóm tự chấm (Pro #3: 3/5, Pro #4: 1/5). 3 câu không đạt đều rơi vào lúc người học hỏi sâu: từ chối nhầm câu có trong bài (T00833, T00834) và trả lời lạc đề (T00972) | Đạt = trả lời đúng điều được hỏi, rõ ràng, không từ chối nhầm | 10 câu trả lời AI cho 2 Pro user, chấm tay. Mẫu nhỏ, chỉ để chỉ ra kiểu lỗi, không để ước lượng tỷ lệ |
 
-**Một đề xuất cho đội sản phẩm:**
+**Một đề xuất cho đội sản phẩm:** Chưa mở rộng AI ngay. Trước hết sửa lỗi Snoop nhầm ngữ cảnh bài (từ chối câu hỏi có trong bài đang học), rồi chạy thử: nhắc hỏi AI ở cuối video cho một nửa người học mới, nửa còn lại giữ nguyên, và so tỷ lệ quay lại tuần sau. Nếu nhóm được nhắc quay lại nhiều hơn thì mới đủ căn cứ đầu tư tiếp.
 
-**Một điều tracking còn thiếu:**
+**Một điều tracking còn thiếu:** Kết quả câu hỏi kiểm tra trong video. App có hiện câu hỏi và biết người học chọn đúng hay sai, nhưng log không ghi sự kiện câu hỏi hiện ra và câu trả lời (chỉ thấy gián tiếp qua nút "Vì sao mình chọn sai câu này?"). Có dữ liệu này mới đo thẳng được "hiểu bài", và mới so được người hỏi AI có làm đúng câu sau nhiều hơn không.

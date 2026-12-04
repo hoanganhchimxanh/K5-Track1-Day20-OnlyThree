@@ -2,9 +2,9 @@
 
 | | Họ tên | GitHub | Vai trò điều phối chính |
 |---|---|---|---|
-| Người 1 | Nguyễn Hoàng Anh | | Data Cleaning, 5 Ngã rẽ & Phân nhóm định lượng |
-| Người 2 | Nguyễn Thị Hồng Hạnh | | Product Framing, Bộ Metric, Dashboard & Trả lời sếp |
-| Người 3 | Nguyễn Thị Thùy Dung | | Chat Labeling (Codebook/Prompt/Eval), Pro User & QA |
+| Người 1 | Nguyễn Hoàng Anh | https://github.com/hoanganhchimxanh | Data Cleaning, 5 Ngã rẽ & Phân nhóm định lượng |
+| Người 2 | Nguyễn Thị Hồng Hạnh | https://github.com/hanhshi96 | Product Framing, Bộ Metric, Dashboard & Trả lời sếp |
+| Người 3 | Nguyễn Thị Thùy Dung | https://github.com/Dunnguyn | Chat Labeling (Codebook/Prompt/Eval), Pro User & QA |
 
 ## Ai làm phần nào
 

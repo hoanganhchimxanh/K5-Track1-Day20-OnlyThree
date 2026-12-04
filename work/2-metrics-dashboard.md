@@ -256,6 +256,8 @@
 
 **Ảnh dashboard:** `dashboard/dashboard.png` · **Nguồn:** link Sheets hoặc Looker Studio (quyền xem), hoặc file trong `dashboard/`
 
+**Bảng tổng hợp đầu vào (Hoàng Anh):** [`dashboard/hoang-anh-data/README.md`](dashboard/hoang-anh-data/README.md) · CSV nguồn không chứa mã học viên hay văn bản gốc.
+
 ### A. Tổng quan (tối đa 6 thẻ)
 
 | Thẻ | Con số | Định nghĩa | Mẫu số | Output hay outcome |

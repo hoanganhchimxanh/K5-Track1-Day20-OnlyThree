@@ -1,0 +1,12 @@
+﻿metric,ky,tu_so,mau_so,gia_tri,don_vi,dinh_nghia_ngan,nguon,ghi_chu
+North Star · Người học hiểu bài mỗi tuần,2026-11-09–2026-11-15,55,,55,người,Trong tuần có ≥1 video xem hết và ≥1 hành động tự tạo ý (tin tự viết hoặc ý trong Sổ).,04 + 03 + 05 + 07,
+North Star · Người học hiểu bài mỗi tuần,2026-11-16–2026-11-22,45,,45,người,Trong tuần có ≥1 video xem hết và ≥1 hành động tự tạo ý (tin tự viết hoặc ý trong Sổ).,04 + 03 + 05 + 07,
+North Star · Người học hiểu bài mỗi tuần,2026-11-23–2026-11-29,26,,26,người,Trong tuần có ≥1 video xem hết và ≥1 hành động tự tạo ý (tin tự viết hoặc ý trong Sổ).,04 + 03 + 05 + 07,
+Activation 7 ngày,06/10–30/11; đủ 7 ngày quan sát đến 23/11,154,534,28.8,%,Người hoạt động có video đầu tiên xem hết trong 7 ngày từ dấu vết đầu tiên / người hoạt động đủ 7 ngày quan sát.,02 + 04 + 05 + 07 + 08 + 03,
+Retention tuần kỳ 1 · core action,06/10–29/11; W0 ≤ tuần 16/11,217,525,41.3,%,Có core action ở tuần sau / người có core action đầu tiên ở tuần bắt đầu và đủ tuần theo dõi.,04 + 05 + 08,"Core action: mở video, gửi tin tự viết hoặc thao tác Sổ; không tính đăng nhập."
+Video · Tỷ lệ cặp người × video xem hết,06/10–30/11,2032,4931,41.2,%,Cặp người × video có hợp đoạn phát ≥90% độ dài / cặp có mở và video có độ dài.,04 + 03,Khử trùng đoạn tua lại; không dùng video_ended.
+Trợ giảng AI · Có ít nhất một tin tự viết,06/10–30/11,175,589,29.7,%,Người hoạt động có ≥1 tin người học tự gõ / người hoạt động.,05 + 02/04/07/08,Loại 2 mẫu câu do nút tự điền; chưa lọc nhãn coc_loc/ngoai_bai.
+Trợ giảng AI · Có tin gửi (kể cả bấm nút),06/10–30/11,205,589,34.8,%,Người hoạt động có ≥1 tin trong file 05 / người hoạt động.,05 + 02/04/07/08,"30 người chỉ có tin bấm nút, chưa từng tự gõ."
+Sổ hiểu bài · Tỷ lệ viết ý,17/11–30/11,25,314,8.0,%,Người hoạt động từ ngày ra mắt có viết ≥1 ý / người hoạt động từ ngày ra mắt.,07 + 08 + 02/04/05,Viết gồm ý có chữ trong 07 hoặc sự kiện reviewed trong 08.
+Guardrail · Hỏi lại cùng câu ≥2 lần,06/10–30/11; tin đang làm bài,26,219,11.9,%,Tin đang làm bài có lan_hoi_thu_ve_cung_cau ≥2 / tin đang làm bài có dữ liệu trường này.,05,Trong tài liệu metric làm tròn 12%.
+Guardrail · P90 độ trễ AI,06/10–30/11,,,4.7,giây,Phân vị 90 của do_tre_ms.,05,Theo giá trị đã tính trong work/2-metrics-dashboard.md.

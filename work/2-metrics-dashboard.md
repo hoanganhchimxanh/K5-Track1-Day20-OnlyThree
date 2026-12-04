@@ -271,6 +271,8 @@
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
 
+**Bảng tổng hợp của Hoàng Anh:** [`dashboard/hoang-anh-data/segment_summary.csv`](dashboard/hoang-anh-data/segment_summary.csv) · mã bốn Pro User và số đếm kiểm tra: [`dashboard/hoang-anh-data/pro_user_roster.csv`](dashboard/hoang-anh-data/pro_user_roster.csv).
+
 ### Ba insight
 
 | # | Điều thấy (có số) | Vì sao có thể như vậy | Nên làm gì hoặc kiểm gì tiếp |

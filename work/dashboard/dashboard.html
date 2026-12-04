@@ -100,6 +100,13 @@
   details.table-view table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
   details.table-view td, details.table-view th { padding: 2px 12px 2px 0; text-align: right; }
   .read { font-size: 14px; margin: 8px 0 0; }
+  .insights { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .insights { grid-template-columns: 1fr; } }
+  .ins { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; font-size: 14px; }
+  .ins h3 { font-size: 15px; margin: 0 0 8px; }
+  .ins .k { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .03em; margin: 10px 0 2px; }
+  .ins p { margin: 0; }
+  .verdict { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--text-primary); border-radius: 999px; padding: 2px 8px; }
   :root { --series-2: #f47230; --series-3: #00b894; }
   @media (prefers-color-scheme: dark) { :root { --series-2: #e76624; --series-3: #00a888; } }
   .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
@@ -474,6 +481,45 @@
   tb.insertAdjacentHTML("beforeend", `<tr><td><b>Cả kỳ (người khác nhau)</b></td><td><b>113</b></td><td><b>25</b></td><td><b>16</b></td></tr>`);
 })();
 </script>
+
+<section id="insight">
+  <div class="section-head">
+    <h2>Ba insight</h2>
+    <p class="sub">Mỗi insight: điều thấy có số · vì sao có thể như vậy · nên làm gì hoặc kiểm gì tiếp.</p>
+  </div>
+  <div class="insights">
+    <article class="ins">
+      <h3>1. Video rơi nhiều nhất là trước khi xem</h3>
+      <div class="k">Điều thấy</div>
+      <p>1.996/4.931 lượt mở (40%) không phát giây nào. Ai đã xem qua 10% đầu thì phần lớn xem gần hết: 51% ở mốc 10% → 43% ở mốc 90%.</p>
+      <div class="k">Vì sao có thể</div>
+      <p>Người học mở để lướt hoặc xem slide, chưa định học; hoặc app ghi "mở video" cả khi chỉ chuyển trang.</p>
+      <div class="k">Làm gì tiếp</div>
+      <p>Kiểm sự kiện mở video ghi khi người học tự bấm hay khi app tự chuyển. Nếu là bấm thật: thử tóm tắt ngắn hoặc "xem 2 phút đầu", đo tỷ lệ phát trên lượt mở.</p>
+    </article>
+    <article class="ins">
+      <h3>2. Tự hỏi AI tuần đầu đi cùng quay lại tuần sau</h3>
+      <div class="k">Điều thấy</div>
+      <p>Người tự gõ hỏi AI ở tuần bắt đầu quay lại tuần sau 56/101 = 55,4%, so với 161/424 = 38,0% ở người không tự gõ. Nhóm bắt đầu 09–15/11: 60,5% so với 37,5%.</p>
+      <div class="k">Vì sao có thể</div>
+      <p>AI gỡ được chỗ vướng nên học tiếp; hoặc người chăm vốn vừa hỏi nhiều vừa quay lại. Nhóm bắt đầu 02–08/11 không thấy khác biệt (8/12 so với 37/56).</p>
+      <div class="k">Làm gì tiếp</div>
+      <p>So trong cùng nhóm lớp; thử nhắc hỏi AI cuối video cho một nửa người mới rồi so tỷ lệ quay lại.</p>
+      <span class="verdict">Giả thuyết 1: đúng một phần</span>
+    </article>
+    <article class="ins">
+      <h3>3. Tin hỏi AI dồn ở hai đầu video</h3>
+      <div class="k">Điều thấy</div>
+      <p>230/838 tin ở 0–10% độ dài (183 tin ở đúng giây 0) và 154 tin ở 94–98%; giữa bài mỗi khúc 10% chỉ 29–73 tin. Cụm cuối trùng đoạn video rơi thêm ~3 điểm.</p>
+      <div class="k">Vì sao có thể</div>
+      <p>Gần cuối video có câu hỏi kiểm tra, người học hỏi AI khi làm câu đó; giây 0 có thể là hỏi trước khi phát, hoặc app ghi 0 khi thiếu vị trí.</p>
+      <div class="k">Làm gì tiếp</div>
+      <p>Thêm tracking "câu hỏi hiện ra" và "câu hỏi được trả lời" (hiện log không có); kiểm tin ở giây 0 có kèm lượt mở video ngay trước không.</p>
+      <span class="verdict">Giả thuyết 3: chưa đủ data</span>
+    </article>
+  </div>
+  <p class="foot">Giả thuyết 2 (viết Sổ → xem hết nhiều hơn) chưa đủ data: mới 25 người viết Sổ trong 14 ngày.</p>
+</section>
 
 <!-- C. Phân nhóm người dùng: Chặng 4 -->
 

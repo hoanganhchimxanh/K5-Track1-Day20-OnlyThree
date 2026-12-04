@@ -274,9 +274,9 @@
 **Đọc so sánh trước/từ 17/11:** 17/11 là ngày Sổ hiểu bài ra mắt. Chênh lệch là **tương quan**, chưa phải tác động của Sổ: người còn học sau 17/11 có thể là người chăm hơn. Thẻ 2 và 3 có mẫu sau 17/11 quá nhỏ (19 và 25 người) vì hầu hết người học bắt đầu từ trước. Cách chia: thẻ 2 theo ngày có dấu vết đầu tiên; thẻ 3 theo tuần bắt đầu; thẻ 4 theo ngày mở video lần đầu của cặp; thẻ 5 theo người hoạt động trong từng giai đoạn (06/10–16/11 và 17/11–30/11).
 
 ### B. Theo tính năng
-- **Video:**
-- **Trợ giảng AI:**
-- **Sổ hiểu bài:**
+- **Video · người học bỏ dở ở đâu?** Đường "% lượt còn đang phát tại từng mốc độ dài video", mẫu số 4.931 cặp người × video có mở (04 + 03, gộp đoạn trùng). Rơi nhiều nhất **ngay sau khi mở**: 1.996/4.931 (40%) mở mà không phát giây nào, chỉ 56% phát từ đầu video. Đã phát thì 10% đầu rơi thêm ~5 điểm (còn 51%), rồi gần như phẳng tới 90% (43%), vài % cuối rơi thêm ~3 điểm (40%). *Đối chiếu bảng Hoàng Anh* (`video_dropoff.csv`): bảng đó đếm cặp có **tổng phần đã xem ≥ X%** (cộng dồn, mốc 90% = 2.032 khớp thẻ 4); biểu đồ đếm cặp **đang phát tại vị trí X%**, trả lời thẳng câu "bỏ ở đâu". Hai cách khác định nghĩa, không mâu thuẫn.
+- **Trợ giảng AI · hỏi ở đoạn nào của bài?** Biểu đồ chấm, mỗi chấm là 1 tin tự gõ (bỏ câu do nút), trục ngang % độ dài video, trục dọc ngày học: 838 tin của 155 người (05, kênh `video_question`, nối độ dài qua tên file lời giảng ↔ mã video ở 03). Tin dồn ở **hai đầu video**: 230 tin ở 0–10% (183 tin ở đúng giây 0) và 201 tin ở 90–100% (154 tin ở 94–98%); giữa bài mỗi khúc 10% chỉ 29–73 tin. Ngày 16–25 không có tin nào. *Đối chiếu* `ai_question_positions.csv`: 846 tin không phải nút, khớp số trước khi nối độ dài.
+- **Sổ hiểu bài · từ 17/11 ai dùng, dùng tới đâu?** Cột theo ngày 17–30/11: người mở sổ (08), người viết ý và người viết lại sau nhận xét (07). Cả kỳ: 113 người mở → 25 viết → 16 viết lại, trên 314 người hoạt động từ 17/11. Mỗi ngày thường chỉ 4–10 người mở, 0–4 người viết; **ngày 27/11 vọt lên 45 người mở**, 9 viết, 7 viết lại (data không ghi lý do). Ai đã viết thì phần lớn viết lại: 16/25. *Đối chiếu* `notebook_daily.csv`: số người viết mỗi ngày khớp; số người mở lệch 0–2 vì bảng đó đếm cả người viết mà không có sự kiện mở.
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
 
@@ -286,8 +286,8 @@
 
 | # | Điều thấy (có số) | Vì sao có thể như vậy | Nên làm gì hoặc kiểm gì tiếp |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | **Chỗ rơi lớn nhất của video là trước khi xem:** 1.996/4.931 lượt mở (40%) không phát giây nào, trong khi người đã xem qua 10% đầu thì phần lớn xem gần hết (51% ở mốc 10% → 43% ở mốc 90%). | (a) Người học mở video để lướt danh sách hoặc xem slide, chưa định học; (b) app ghi `video_opened` cả khi chỉ chuyển trang, nên số "mở" bị thổi phồng; (c) học viên vào trễ, video cũ không còn cần. | **Kiểm trước:** `video_opened` có ghi khi người học tự bấm hay khi app tự chuyển trang (Chặng 1 đã thấy dấu vết có thể nói sai ở dòng 1a). Nếu là bấm thật: thử nút "xem 2 phút đầu" hoặc tóm tắt ngắn trước video, đo tỷ lệ phát trong lượt mở. |
+| 2 | **Người tự gõ hỏi AI ngay tuần đầu quay lại tuần sau nhiều hơn:** 56/101 = 55,4% so với 161/424 = 38,0% ở người không tự gõ. Trong nhóm bắt đầu tuần 09–15/11 (nhóm lớn nhất): 46/76 = 60,5% so với 102/272 = 37,5%. | Hỏi AI gỡ được chỗ vướng nên học tiếp (giả thuyết 1), **hoặc** người chăm vốn vừa hỏi nhiều vừa quay lại. Ở nhóm bắt đầu 02–08/11 không thấy khác biệt (8/12 so với 37/56), nhóm 12–18/10 quá nhỏ. | **Giả thuyết 1: đúng một phần.** Tương quan có thật ở nhóm lớn nhất nhưng không đều giữa các nhóm, chưa phải nhân quả. Kiểm tiếp: so trong cùng nhóm lớp; thử nhắc hỏi AI ở cuối video cho một nửa người mới, so retention. |
+| 3 | **Tin hỏi AI dồn ở hai đầu video, không ở giữa bài:** 230/838 tin ở 0–10% (183 tin ở đúng giây 0) và 154 tin ở 94–98% độ dài. Cụm cuối trùng đoạn biểu đồ video rơi thêm ~3 điểm. | Gần cuối video có câu hỏi kiểm tra hiện ra, người học hỏi AI khi làm câu đó; giây 0 có thể là hỏi trước khi phát, hoặc app ghi 0 khi không lấy được vị trí. | **Giả thuyết 3: chưa đủ data.** App có câu hỏi giữa/cuối video nhưng log **không ghi** sự kiện câu hỏi hiện ra và trả lời (thiếu `cau_hoi_hien_ra`, `cau_hoi_tra_loi`, đã nêu ở kiểm tay). Đề xuất thêm tracking này, và kiểm tin ở giây 0 có kèm `video_opened` ngay trước không. |
 
-Giả thuyết ở Bước 1 được kiểm: đúng, sai, hay chưa đủ data?
+Giả thuyết ở Bước 1 được kiểm: **Giả thuyết 1 đúng một phần** (insight 2: tương quan có ở nhóm lớn nhất, không đều giữa các nhóm, chưa phải nhân quả). **Giả thuyết 3 chưa đủ data** (insight 3: thiếu sự kiện câu hỏi hiện ra). **Giả thuyết 2 chưa đủ data**: mới 25 người viết Sổ trong 14 ngày.

@@ -19,7 +19,7 @@
 | 8 | **Canh chừng · Hỏi lại cùng câu và độ trễ AI** | (a) % tin đang làm bài có `lan_hoi_thu_ve_cung_cau ≥ 2`; (b) p90 của `do_tre_ms` | 05 | Guardrail | (a) **26/219 = 12%**; (b) p90 = **4,7 giây** | Nếu đội được thưởng theo North Star và cố đẩy số tin với AI lên, thì số tin tăng cũng có thể do AI trả lời chưa trúng ý, người học phải hỏi lại. Hai chỉ số này bắt được chuyện đó |
 
 **Activation:** sự kiện bắt đầu = dấu vết đầu tiên của người học ở file 02/04/05/07/08 trong cửa sổ N2 (từ 06/10), không dùng ngày tạo tài khoản · sự kiện activation = video xem hết đầu tiên (≥ 90% phần video đã phát, đã gộp đoạn trùng) · khung thời gian = 7 ngày.
-*Phương án đối chiếu:* khung 1 ngày cho 77/534 = 14,4%, khung 3 ngày cho 110/534 = 20,6%. Chọn 7 ngày vì nội dung mở theo tuần.
+*Phương án đối chiếu:* khung 1 ngày cho 77/534 = 14,4%, khung 3 ngày cho 110/534 = 20,6%. Chọn 7 ngày vì nội dung mở theo tuần. Mốc "xem hết" lấy theo lần ghi đoạn xem **cuối cùng** của video đó. Nếu lấy đúng lúc phần đã phát vừa vượt 90% thì ra 163/534 = 30,5% (lệch 9 người, là người xem lại video sau khi đã xem hết). Giữ 154 để khớp bảng `kpi_summary.csv`.
 
 **Retention (6 thành phần):**
 1. **Ai:** người học thật theo N1 (bỏ `dev`, `labcoach-k3`, `(không ghi)`), có ≥ 1 core action trong cửa sổ N2 (06/10–30/11).
@@ -254,15 +254,24 @@
 
 ## Dashboard (Bước 5)
 
-**Ảnh dashboard:** `dashboard/dashboard.png` · **Nguồn:** link Sheets hoặc Looker Studio (quyền xem), hoặc file trong `dashboard/`
+**Ảnh dashboard:** `dashboard/dashboard.png` · **Nguồn:** [`dashboard/dashboard.html`](dashboard/dashboard.html) (mở bằng trình duyệt; chỉ chứa số đã tổng hợp)
 
 **Bảng tổng hợp đầu vào (Hoàng Anh):** [`dashboard/hoang-anh-data/README.md`](dashboard/hoang-anh-data/README.md) · CSV nguồn không chứa mã học viên hay văn bản gốc.
 
 ### A. Tổng quan (tối đa 6 thẻ)
 
-| Thẻ | Con số | Định nghĩa | Mẫu số | Output hay outcome |
-|---|---|---|---|---|
-| | | | | |
+| Thẻ | Con số | Định nghĩa | Mẫu số | Output hay outcome | So với gì |
+|---|---|---|---|---|---|
+| 1. Người học hiểu bài mỗi tuần (North Star) | **26 người** (23–29/11) | Trong tuần xem hết ≥ 1 video VÀ có ≥ 1 ý tự tạo (tin tự gõ hoặc ý trong Sổ) | Đếm người, không chia | Outcome | 3 tuần: 55 → 45 → 26, giảm 53% so với tuần 09–15/11 |
+| 2. Kích hoạt 7 ngày | **154/534 = 28,8%** | Xem hết video đầu tiên trong 7 ngày kể từ dấu vết đầu tiên | Người hoạt động có dấu vết đầu tiên ≤ 23/11 | Outcome | Bắt đầu trước 17/11: 150/515 = 29,1% · bắt đầu 17–23/11: 4/19 = 21,1% (**mẫu nhỏ**, không kết luận) |
+| 3. Quay lại tuần sau | **217/525 = 41,3%** | Có core action ở tuần ngay sau tuần bắt đầu | Người có tuần bắt đầu ≤ 16–22/11 | Outcome | Tuần bắt đầu đến 09–15/11: 204/500 = 40,8% · tuần 16–22/11: 13/25 = 52,0% (**mẫu nhỏ**, không kết luận) |
+| 4. Video được xem hết | **2.032/4.931 = 41,2%** | Phần đã phát ≥ 90% độ dài, đã gộp đoạn trùng | Cặp người × video có mở, video có độ dài | Output | Cặp mở lần đầu trước 17/11: 1.290/3.366 = 38,3% · từ 17/11: 742/1.565 = 47,4% (+9,1 điểm) |
+| 5. Tự gõ câu hỏi cho trợ giảng AI | **175/589 = 29,7%** | Có ≥ 1 tin tự gõ, bỏ câu do nút tự điền | 589 người hoạt động | Output | Trước 17/11: 116/515 = 22,5% · từ 17/11: 81/314 = 25,8% (+3,3 điểm), mỗi kỳ chia cho người hoạt động trong kỳ đó |
+| 6. Viết ý trong Sổ hiểu bài | **25/314 = 8%** | Viết ≥ 1 ý trong sổ | 314 người hoạt động từ 17/11 | Outcome | Mở sổ 113/314 = 36%: chỉ 1 trong 4 người mở có viết |
+
+**Canh chừng** (dòng nhỏ dưới 6 thẻ): hỏi lại cùng câu 26/219 = 12% tin đang làm bài · độ trễ AI p90 = 4,7 giây.
+
+**Đọc so sánh trước/từ 17/11:** 17/11 là ngày Sổ hiểu bài ra mắt. Chênh lệch là **tương quan**, chưa phải tác động của Sổ: người còn học sau 17/11 có thể là người chăm hơn. Thẻ 2 và 3 có mẫu sau 17/11 quá nhỏ (19 và 25 người) vì hầu hết người học bắt đầu từ trước. Cách chia: thẻ 2 theo ngày có dấu vết đầu tiên; thẻ 3 theo tuần bắt đầu; thẻ 4 theo ngày mở video lần đầu của cặp; thẻ 5 theo người hoạt động trong từng giai đoạn (06/10–16/11 và 17/11–30/11).
 
 ### B. Theo tính năng
 - **Video:**

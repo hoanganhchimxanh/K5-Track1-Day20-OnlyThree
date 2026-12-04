@@ -74,6 +74,7 @@
     background: var(--surface-1); border: 1px dashed var(--border); border-radius: 10px; padding: 10px 14px;
   }
   .guard b { color: var(--text-primary); }
+  .small-n { font-size: 12px; color: var(--text-secondary); border: 1px dashed var(--border); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
   .foot { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
 
   /* Phần B · biểu đồ */
@@ -141,7 +142,7 @@
       <div class="value">28,8%</div>
       <div class="frac">154 / 534 người</div>
       <div class="def">Xem hết video đầu tiên trong 7 ngày kể từ dấu vết đầu tiên. Mẫu số: người bắt đầu ≤ 23/11 (đủ 7 ngày quan sát).</div>
-      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span></div>
+      <div class="compare">Bắt đầu trước 17/11: 150/515 = 29,1% · Bắt đầu 17–23/11: 4/19 = 21,1% <span class="small-n">mẫu nhỏ</span></div>
     </article>
 
     <!-- Thẻ 3 · Retention -->
@@ -153,7 +154,7 @@
       <div class="value">41,3%</div>
       <div class="frac">217 / 525 người</div>
       <div class="def">Có core action (mở video, tin tự gõ, thao tác Sổ) ở tuần ngay sau tuần bắt đầu. Không tính đăng nhập.</div>
-      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span></div>
+      <div class="compare">Tuần bắt đầu đến 09–15/11: 204/500 = 40,8% · Tuần 16–22/11: 13/25 = 52,0% <span class="small-n">mẫu nhỏ</span></div>
     </article>
 
     <!-- Thẻ 4 · Video -->
@@ -165,7 +166,7 @@
       <div class="value">41,2%</div>
       <div class="frac">2.032 / 4.931 lượt người × video</div>
       <div class="def">Phần video thật sự đã phát ≥ 90% độ dài, đã gộp đoạn trùng. Không dựa vào sự kiện <code>video_ended</code>.</div>
-      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span></div>
+      <div class="compare">Mở trước 17/11: 1.290/3.366 = 38,3% · Từ 17/11: 742/1.565 = 47,4% <span class="up">▲ 9,1 điểm</span></div>
     </article>
 
     <!-- Thẻ 5 · Trợ giảng AI -->
@@ -177,7 +178,7 @@
       <div class="value">29,7%</div>
       <div class="frac">175 / 589 người</div>
       <div class="def">Có ≥ 1 tin tự gõ. <b>Không tính</b> câu app tự điền khi bấm nút (tính cả thì 205/589 = 34,8%).</div>
-      <div class="compare">Trước 17/11: <span class="pending">chờ số</span> · Từ 17/11: <span class="pending">chờ số</span><br>Bỏ thêm tin cộc lốc (nhãn Chặng 3): <span class="pending">chờ nhãn</span></div>
+      <div class="compare">Trước 17/11: 116/515 = 22,5% · Từ 17/11: 81/314 = 25,8% <span class="up">▲ 3,3 điểm</span><br>Bỏ thêm tin cộc lốc (nhãn Chặng 3): <span class="pending">chờ nhãn</span></div>
     </article>
 
     <!-- Thẻ 6 · Sổ hiểu bài -->
@@ -198,7 +199,7 @@
     <b>Canh chừng:</b> hỏi lại AI cùng một câu 26/219 = 12% tin đang làm bài · độ trễ AI p90 = 4,7 giây
   </div>
 
-  <p class="foot">Nguồn số: <code>work/2-metrics-dashboard.md</code>, mục Bộ metric. Luật lọc N1–N5: <code>work/clean/</code>.</p>
+  <p class="foot">Nguồn số: <code>work/2-metrics-dashboard.md</code>, mục Bộ metric. So sánh trước/từ 17/11 (ngày Sổ hiểu bài ra mắt) là tương quan, chưa phải tác động của Sổ: nhóm người còn học sau 17/11 có thể là người chăm hơn. Luật lọc N1–N5: <code>work/clean/</code>.</p>
 </section>
 
 <section id="phan-b">
